@@ -1,31 +1,31 @@
 {
-  "updated_at": "2027-01-02T00:18:29Z",
+  "updated_at": "2027-01-02T00:21:36Z",
   "login": "emregundogdu0",
   "member_since": "2024-03-24",
   "public_repositories": 7,
   "stars": 0,
   "pull_requests": 0,
-  "contributions_365": 3448,
-  "active_days": 130,
+  "contributions_365": 3449,
+  "active_days": 134,
   "streak": 8,
-  "longest_streak": 8,
-  "public_commits": 240,
+  "longest_streak": 13,
+  "public_commits": 241,
   "last_commit": {
-    "at": "2026-12-24T12:00:12Z",
-    "repository": "emregundogdu0/Rattle_Anything"
+    "at": "2027-01-02T00:20:59Z",
+    "repository": "emregundogdu0/emregundogdu0"
   },
   "languages": [
     {
       "name": "Python",
-      "share": 58.2
+      "share": 69.0
     },
     {
       "name": "Jupyter Notebook",
-      "share": 41.1
+      "share": 30.5
     },
     {
       "name": "Shell",
-      "share": 0.7
+      "share": 0.5
     }
   ],
   "repositories": [
@@ -441,11 +441,11 @@
     },
     {
       "date": "2026-04-08",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-04-09",
-      "count": 3
+      "count": 2
     },
     {
       "date": "2026-04-10",
@@ -509,11 +509,11 @@
     },
     {
       "date": "2026-04-25",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-04-26",
-      "count": 8
+      "count": 7
     },
     {
       "date": "2026-04-27",
@@ -557,11 +557,11 @@
     },
     {
       "date": "2026-05-07",
-      "count": 6
+      "count": 7
     },
     {
       "date": "2026-05-08",
-      "count": 4
+      "count": 3
     },
     {
       "date": "2026-05-09",
@@ -985,11 +985,11 @@
     },
     {
       "date": "2026-08-22",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-08-23",
-      "count": 4
+      "count": 3
     },
     {
       "date": "2026-08-24",
@@ -1257,11 +1257,11 @@
     },
     {
       "date": "2026-10-29",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-10-30",
-      "count": 11
+      "count": 10
     },
     {
       "date": "2026-10-31",
@@ -1353,11 +1353,11 @@
     },
     {
       "date": "2026-11-22",
-      "count": 0
+      "count": 1
     },
     {
       "date": "2026-11-23",
-      "count": 13
+      "count": 12
     },
     {
       "date": "2026-11-24",
@@ -1517,7 +1517,7 @@
     },
     {
       "date": "2027-01-02",
-      "count": 3
+      "count": 4
     }
   ]
 }
