@@ -19,8 +19,8 @@ WIDE_PLAN = {"id": "", "width": 1086, "height": 385, "edges": (0, 356, 520, 682,
 NARROW_PLAN = {"id": "-mobile", "width": 400, "height": 196, "small": True,
                "edges": tuple(e * 400 / 1086 for e in WIDE_PLAN["edges"]),
                "planets": {"earth": (161.4, 84, 24), "mars": (221.5, 112, 23), "saturn": (294, 84, 21), "neptune": (368, 112, 23.5)}}
-LABELS = {"earth": ("01", "AWARDS"), "mars": ("02", "REPOS"), "saturn": ("03", "ACHIEVEMENTS"), "neptune": ("04", "TECH STACK")}
-TITLES = {"earth": "Earth: honors and awards", "mars": "Mars: public repositories", "saturn": "Saturn: GitHub achievements", "neptune": "Neptune: tech stack"}
+LABELS = {"earth": ("01", "ACTIVITY"), "mars": ("02", "REPOS"), "saturn": ("03", "TELEMETRY"), "neptune": ("04", "TECH STACK")}
+TITLES = {"earth": "Earth: contribution orbit", "mars": "Mars: public repositories", "saturn": "Saturn: GitHub telemetry", "neptune": "Neptune: tech stack"}
 HALO = {"earth": "#4b93ff", "mars": "#c9602e", "saturn": "#c79a5e", "neptune": "#3f74ff"}
 TRIP = 64  # seconds between two departures of the spacecraft
 

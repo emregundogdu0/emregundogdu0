@@ -10,7 +10,6 @@ Rules:
 - If nothing changed and the last update is less than a day old, nothing is
   written either, so there is no needless commit.
 """
-import html
 import json
 import os
 import re
@@ -22,8 +21,6 @@ from datetime import date, datetime, timedelta, timezone
 from orbital import load, parse_time, save_json
 
 REFRESH_HOURS = 24
-KNOWN_BADGES = ("Pull Shark", "Quickdraw", "Pair Extraordinaire", "YOLO", "Galaxy Brain", "Starstruck",
-                "Arctic Code Vault Contributor", "Public Sponsor")
 QUERY = """query($login:String!){user(login:$login){
   contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}
   repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER){totalCount nodes{
@@ -79,35 +76,6 @@ def languages(repos):
     return [{"name": k, "share": round(v / size * 100, 1)} for k, v in sorted(total.items(), key=lambda i: -i[1])] if size else []
 
 
-def read_badges(login):
-    """GitHub has no API for achievements, so this reads the public page."""
-    page = request(f"https://github.com/{login}?tab=achievements")
-    found = []
-    for name, rest in re.findall(r'class="achievement-badge-card"[^>]*>.*?<h3[^>]*>(.*?)</h3>(.*?)</summary>', page, re.S):
-        tier = re.search(r">\s*x(\d+)\s*</span>", rest)
-        found.append({"name": html.unescape(name).strip(), "tier": int(tier.group(1)) if tier else 1})
-    if not found:
-        raise ValueError("no achievements on the page")
-    return found
-
-
-def update_badges(login):
-    config = load("achievements.json")
-    if config.get("mode") != "auto":
-        return
-    try:
-        found = read_badges(login)
-    except (OSError, ValueError) as error:
-        print(f"Achievements not readable ({error}), keeping data/achievements.json")
-        return
-    for badge in found:
-        if badge["name"] not in KNOWN_BADGES:
-            print(f"No own patch for '{badge['name']}' yet, it gets the neutral one")
-    if found != config["achievements"]:
-        config["achievements"] = found
-        save_json("achievements.json", config)
-
-
 def collect(login, token):
     created = json.loads(request(f"https://api.github.com/users/{login}", token))["created_at"]
     user = graphql(login, token, int(created[:4]))
@@ -145,7 +113,6 @@ def main():
         raise SystemExit("GITHUB_TOKEN is missing")
     login = load("profile.json")["login"]
     old = load("github.json", {})
-    update_badges(login)
     try:
         new = collect(login, token)
     except (OSError, ValueError, KeyError, TypeError) as error:

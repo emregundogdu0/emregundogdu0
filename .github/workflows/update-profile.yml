@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["data/profile.json", "data/competitions.json", "data/achievements.json", "scripts/**", ".github/workflows/update-profile.yml"]
+    paths: ["data/profile.json", "data/competitions.json", "scripts/**", ".github/workflows/update-profile.yml"]
 
 # One run at a time. Pushes made with GITHUB_TOKEN never start a workflow, so there is no loop.
 concurrency:

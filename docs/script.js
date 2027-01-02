@@ -1,5 +1,5 @@
 "use strict";
-const { profile, github, competitions, achievements, icons, land } = window.ORBITAL;
+const { profile, github, competitions, icons, land } = window.ORBITAL;
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -32,8 +32,6 @@ $("total").textContent = github.contributions_365.toLocaleString("en-US");
 $("updated").textContent = "Updated " + github.updated_at.slice(0, 16).replace("T", " ") + " UTC";
 $("hint").textContent = matchMedia("(hover: none)").matches ? "Tap a square for its day. Swipe sideways to turn the orbits." : "Point at a square for its day. Drag to turn the orbits. Arrow keys step through the days.";
 $("telemetry").alt = `${github.public_repositories} public repositories, ${github.stars} stars, ${github.pull_requests} public pull requests, ${github.streak} day streak`;
-$("badges").alt = "GitHub achievements: " + achievements.map((a) => a.name + (a.tier > 1 ? ` tier ${a.tier}` : "")).join(", ");
-$("badge-link").href = `https://github.com/${profile.login}?tab=achievements`;
 $("orbit").setAttribute("aria-label", `${github.contributions_365} contributions in the last 365 days on four orbits around the Earth. Use the arrow keys to step through the days.`);
 
 const entry = (title, sub, when, points, url) => {
@@ -42,16 +40,22 @@ const entry = (title, sub, when, points, url) => {
   return el("div", { className: "entry" }, head, el("p", { className: "when", textContent: [sub, when].filter(Boolean).join(" · ") }), ...(points ? [list(points)] : []));
 };
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-const when = (c) => { const [year, month] = c.date.split(" ").reverse(); return year * 12 + (month ? MONTHS.indexOf(month) + 1 : 6.5); };
 const monthYear = (day) => `${MONTHS[day.slice(5, 7) - 1]} ${day.slice(0, 4)}`;
 const repos = github.repositories.filter((r) => r.name !== github.login).sort((a, b) => b.created.localeCompare(a.created)).slice(0, 12);
+const days_ = (n) => `${n} ${n === 1 ? "day" : "days"}`;
+const busiest = github.days.reduce((a, b) => (b.count > a.count ? b : a));
+const facts = (rows) => rows.map(([name, value, note]) => el("div", { className: "entry fact" }, el("p", { className: "when", textContent: name }),
+  el("h3", { textContent: typeof value === "number" ? value.toLocaleString("en-US") : value }), ...(note ? [el("p", { className: "when", textContent: note })] : [])));
 const BODIES = [
-  { id: "earth", label: "AWARDS", title: "Honors & Awards", peek: `${competitions.length} honors and awards`, at: [438, 156, 63], phone: [92, 306, 42],
-    body: () => [...competitions].sort((a, b) => when(b) - when(a)).map((c) => entry(c.project, `${c.event} · ${c.place}`, c.date, c.description)) },
+  { id: "earth", label: "ACTIVITY", title: "Activity", peek: `${github.contributions_365.toLocaleString("en-US")} contributions in the last 365 days`, at: [438, 156, 63], phone: [92, 306, 42],
+    body: () => facts([["Contributions", github.contributions_365, "in the last 365 days"], ["Active days", github.active_days, "out of 365"], ["Current streak", days_(github.streak), ""],
+      ["Longest streak", days_(github.longest_streak), "in the last 365 days"], ["Busiest day", busiest.count, niceDate(busiest.date)]]) },
   { id: "mars", label: "REPOS", title: "Public Repositories", peek: `${repos.length} public repositories`, at: [601, 236, 60], phone: [268, 346, 40],
     body: () => repos.map((r) => entry(r.name, r.language, monthYear(r.created), null, `https://github.com/${profile.login}/${r.name}`)) },
-  { id: "saturn", label: "ACHIEVEMENTS", title: "Achievements", peek: `${achievements.length} earned on GitHub`, at: [798, 152, 57], phone: [112, 458, 35],
-    body: () => achievements.map((a) => entry(a.name, a.tier > 1 ? `Tier ${a.tier}` : "Earned", "GitHub achievement")) },
+  { id: "saturn", label: "TELEMETRY", title: "Telemetry", peek: "Numbers from public repositories", at: [798, 152, 57], phone: [112, 458, 35],
+    body: () => facts([["Public repositories", github.public_repositories, ""], ["Public commits", github.public_commits, "since " + monthYear(github.member_since)], ["Stars", github.stars, "received in total"],
+      ["Pull requests", github.pull_requests, "in public repositories"], ["Last public commit", github.last_commit ? niceDate(github.last_commit.at.slice(0, 10)) : "None", github.last_commit ? github.last_commit.repository : ""],
+      ["Languages", github.languages.slice(0, 5).map((l) => `${l.name} ${l.share}%`).join(", ") || "None", "share of code in public repositories"]]) },
   { id: "neptune", label: "TECH STACK", title: "Tech stack", peek: profile.stack.map((g) => g.group).join(", "), at: [996, 230, 58], phone: [280, 488, 37],
     body: () => profile.stack.map((g) => el("div", { className: "entry" }, el("h3", { textContent: g.group }), el("p", { textContent: g.items.join(", ") }))) },
 ];

@@ -1,4 +1,4 @@
-"""Draws the panels that come from the files in data/: competitions, tech stack, awards and repositories."""
+"""Draws the panels that come from the files in data/: competitions, tech stack, and repositories."""
 import os
 
 from orbital import ASSETS, GREY, ORANGE, WHITE, Picture, load, measure, n
@@ -85,51 +85,6 @@ def stack(small, groups):
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def when(item):
-    """Sorts "Nov 2026" and "2026"; a year alone counts as the middle of that year."""
-    *month, year = item["date"].split()
-    return int(year), MONTHS.index(month[0]) + 1 if month else 6.5
-
-
-def awards(small, items):
-    items = sorted(items, key=when, reverse=True)
-    width, edge = (400, 8) if small else (1086, 20)
-    p = Picture(width, 10, "Honors and awards. " + " ".join(f"{i['project']}, {i['event']}, {i['place']}, {i['date']}." for i in items))
-    p.heading(4 if small else 7, "Honors & Awards", small)
-    y = 42 if small else 73
-    left = edge + (24 if small else 48)
-    title, sub, body = (12, 9.2, 9.2) if small else (20, 15, 15)
-    for item in items:
-        dent = 9 if small else 17
-        rows = [(k == 0, words) for point in item["description"] for k, words in enumerate(wrap(point, body, width - edge - left - dent - (8 if small else 20)))]
-        events = wrap(item["event"], sub, width - edge - left - (8 if small else 130))
-        step = body * 1.45
-        high = (26 if small else 44) + len(events) * step + len(rows) * step + (17 if small else 15)
-        p.rect(edge, y, width - edge * 2, high, "none", FRAME)
-        p.add(f'<circle cx="{n(edge + (12 if small else 24))}" cy="{n(y + (14 if small else 25))}" r="{3.2 if small else 5.5}" fill="{ORANGE if item["rank"] == "1st" else "none"}" stroke="{ORANGE}" stroke-width="1.5"/>')
-        place = measure(item["place"], title * .8, "monob")
-        room = width - edge - left - place - (16 if small else 40)
-        size = min(title, title * room / measure(item["project"], title, "sans"))
-        p.text(left, y + (18 if small else 32), item["project"], size, "sans")
-        p.text(width - edge - (8 if small else 15), y + (18 if small else 32), item["place"], title * .8, "monob", ORANGE, "end")
-        base = y + (32 if small else 56)
-        for i, words in enumerate(events):
-            p.text(left, base + i * step, words, sub, "mono", GREY)
-        if small:
-            p.text(left, base + len(events) * step + 1 + len(rows) * step + 2, item["date"], 8.6, "mono", "#8f8f8f")
-        else:
-            p.text(width - edge - 15, base, item["date"], sub, "mono", GREY, "end")
-        for i, (first, words) in enumerate(rows):
-            line = base + len(events) * step + (1 if small else 5) + i * step
-            if first:
-                mark = 2.6 if small else 4.5
-                p.rect(left, line - body * .32 - mark / 2, mark, mark, ORANGE)
-            p.text(left + dent, line, words, body, "mono", "#dedede")
-        y += high + (2 if small else 0)
-    p.height = y + (10 if small else 18)
-    p.save("awards", f"awards{'-mobile' if small else ''}.svg")
-
-
 def tile(small, index, count, high):
     """An empty tile; two stand side by side, a last single one takes the whole row."""
     width, edge, inner = (400, 8, 4) if small else (1086, 20, 7)
@@ -198,7 +153,6 @@ def main():
     for small in (False, True):
         summary(small, items)
         stack(small, profile["stack"])
-        awards(small, items)
         explore(small)
         repositories(small, repos)
     clean(repos)

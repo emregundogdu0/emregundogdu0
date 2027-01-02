@@ -27,12 +27,10 @@ Edit these files, never `README.md` itself (it is written by a script):
 | File | Content |
 |---|---|
 | `data/profile.json` | name, role, links, tech stack, address of the interactive version |
-| `data/competitions.json` | competitions and awards. Wins and podiums are counted from `rank` |
-| `data/achievements.json` | GitHub achievements |
+| `data/competitions.json` | competitions, for the three big numbers. Wins and podiums are counted from `rank` |
 | `data/github.json` | written by the workflow, do not edit |
 
 - **Public repositories** come from GitHub by themselves, newest first. A repository that becomes private or is deleted disappears with the next update.
-- **Achievements:** GitHub has no API for them, so the script reads the public achievements page. To keep the list by hand, set `"mode": "manual"`. Tier 1 means no multiplier.
 - **Technology logos:** names in `stack` must exist in `assets/icons.json` (path data from Simple Icons, 24 x 24).
 
 Draw everything again on your computer (Python 3.11 or newer, nothing to install):
@@ -74,4 +72,4 @@ Fetch new numbers as well: set `GITHUB_TOKEN` in your terminal first, then run `
 
 `scripts/` draws the pictures. `tools/bake_planets.py` paints the planet textures (only needed to change their look, see `requirements.txt`). `docs/` is the interactive version.
 
-Planets, patches and panels are original work. Coastlines: Natural Earth, public domain. Logos: Simple Icons, CC0; the trademarks belong to their owners. Fonts: IBM Plex and Inter, SIL Open Font License (`docs/fonts/`).
+Planets and panels are original work. Coastlines: Natural Earth, public domain. Logos: Simple Icons, CC0; the trademarks belong to their owners. Fonts: IBM Plex and Inter, SIL Open Font License (`docs/fonts/`).

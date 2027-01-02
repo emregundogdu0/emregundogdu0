@@ -63,6 +63,7 @@ h1 span{display:block}
 .panel li,.panel p{font-size:14.5px;color:#dcdcdc}
 .entry{padding:12px 0;border-top:1px solid #5a5a5a}
 .entry .when{color:var(--grey);font-size:13px}
+.fact h3{font-size:21px}
 .entry ul{margin:4px 0 0;padding-left:18px}
 .entry li::marker{color:var(--orange)}
 .entry a{text-decoration-color:var(--orange);text-underline-offset:4px}
