@@ -32,7 +32,6 @@ Edit these files, never `README.md` itself (it is written by a script):
 | `data/github.json` | written by the workflow, do not edit |
 
 - **Public repositories** come from GitHub by themselves, newest first. A repository that becomes private or is deleted disappears with the next update.
-- **Links for a competition:** add `"links": ["[Code](https://github.com/...)"]` to the entry.
 - **Achievements:** GitHub has no API for them, so the script reads the public achievements page. To keep the list by hand, set `"mode": "manual"`. Tier 1 means no multiplier.
 - **Technology logos:** names in `stack` must exist in `assets/icons.json` (path data from Simple Icons, 24 x 24).
 

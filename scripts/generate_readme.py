@@ -29,29 +29,21 @@ def row(*parts):
     return '<p align="center">' + "".join(parts) + "</p>"
 
 
-def details(title, points, inner=""):
-    body = "\n".join(f"- {p}" for p in points)
-    return f"<details>\n<summary>{title}</summary>\n\n{body}{inner}\n\n</details>"
-
-
 def main():
     profile, github = load("profile.json"), load("github.json")
     contests, badges = load("competitions.json")["competitions"], load("achievements.json")["achievements"]
     share = lambda key: f"{int(HERO[key] / 1086 * 10000) / 100}%"
     name = " ".join(profile["name"])
-    sections = {"earth": ("awards", "Honors and awards"), "mars": ("repositories", "Public repositories"), "saturn": ("competition-results", "Competition results"), "neptune": ("tech-stack", "Tech stack")}
+    sections = {"earth": ("awards", "Honors and awards"), "mars": ("repositories", "Public repositories"), "saturn": ("mission-badges", "GitHub achievements"), "neptune": ("tech-stack", "Tech stack")}
 
     hero = picture("hero/name", f"{name}, {profile['role']}, {profile['place']}", share("name"))
     # GitHub renames anchors to "user-content-...". Chrome and Safari only jump if the link uses that full name.
     hero += "".join(link(f"#user-content-{target}", picture(f"hero/{key}", f"{key.capitalize()}: {text}", share(key))) for key, (target, text) in sections.items())
     nav = "".join(link(l["url"], picture(f"nav/{l['id']}", l["label"], "25%")) for l in profile["links"])
-    results = "; ".join(f"{c['rank']}, {c['title']}" for c in contests)
     wins, podiums = sum(c["rank"] == "1st" for c in contests), sum(c["rank"] in ("1st", "2nd", "3rd") for c in contests)
     stack = "; ".join(f"{g['group']}: {', '.join(g['items'])}" for g in profile["stack"])
     earned = ", ".join(b["name"] + (f" (tier {b['tier']})" if b["tier"] > 1 else "") for b in badges)
 
-    logs = "\n\n".join(details(f"<b>{escape(c['rank'])}</b> · {escape(c['title'])}", c["description"] + c.get("links", []),
-                               f"\n\n<sub>{escape(c['project'])} · {c['date']}</sub>") for c in contests)
     # two tiles per row, a last single one takes the whole row
     share_of = lambda i, count: "100%" if i == count - 1 and i % 2 == 0 else "50%"
     repos = public_repos(github)
@@ -60,16 +52,14 @@ def main():
 
     blocks = [
         "<!-- Written by scripts/generate_readme.py. Edit the files in data/ instead of this page. See SETUP.md. -->",
-        row(hero, "<br>", nav, "<br>", anchor("competition-results"),
-            picture("competitions/results", f"{len(contests)} competitions, {wins} wins, {podiums} podiums. {results}")),
-        f"<details>\n<summary><b>Mission logs</b>: open the competition entries</summary>\n<br>\n\n{logs}\n\n</details>",
-        row(anchor("tech-stack"), picture("stack/tech-stack", f"Tech stack. {stack}"), "<br>",
+        row(hero, "<br>", nav, "<br>", picture("competitions/summary", f"{len(contests)} competitions, {wins} wins, {podiums} podiums"), "<br>",
+            anchor("tech-stack"), picture("stack/tech-stack", f"Tech stack. {stack}"), "<br>",
             link(profile["site"], picture("contribution-orbit", f"Contribution orbit: {github['contributions_365']:,} contributions in the last 365 days, one square per day")), "<br>",
             link(profile["site"], picture("nav/explore", "Explore Interactive Version")), "<br>",
             link(f"https://github.com/{profile['login']}?tab=repositories", picture(
                 "statistics/telemetry", f"{github['public_repositories']} public repositories, {github['contributions_365']:,} contributions in 365 days, "
                                         f"{github['stars']} stars, {github['pull_requests']} public pull requests, {github['streak']} day streak")), "<br>",
-            link(f"https://github.com/{profile['login']}?tab=achievements", picture("badges/mission-badges", f"GitHub achievements: {earned}")), "<br>",
+            anchor("mission-badges"), link(f"https://github.com/{profile['login']}?tab=achievements", picture("badges/mission-badges", f"GitHub achievements: {earned}")), "<br>",
             anchor("awards"), picture("awards/awards", f"Honors and awards. {honors}"), "<br>",
             anchor("repositories"), picture("repositories/heading", "Public repositories"), "<br>", code),
     ]

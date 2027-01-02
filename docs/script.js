@@ -25,15 +25,6 @@ const podiums = competitions.filter((c) => ["1st", "2nd", "3rd"].includes(c.rank
 $("summary").append(...[[competitions.length, "Competitions"], [wins, "Wins"], [podiums, "Podiums"]].map(([n, t]) =>
   el("div", {}, el("dt", { textContent: t }), el("dd", { textContent: String(n).padStart(2, "0") }))));
 const list = (points) => el("ul", {}, ...points.map((p) => el("li", { textContent: p })));
-const bars = (rank) => {
-  const on = { "1st": 4, "2nd": 3, "3rd": 3, "4th": 2 }[rank] || 1;
-  const box = el("span", { className: "bars" }, ...[0, 1, 2, 3].map((i) => el("i", { className: i < on ? "on" : "" })));
-  box.setAttribute("aria-hidden", "true");
-  return box;
-};
-$("results-list").append(...competitions.map((c) => el("details", {},
-  el("summary", {}, el("span", { textContent: c.title }), el("span", {}, bars(c.rank), c.rank)),
-  el("div", { className: "log" }, el("b", { textContent: c.project }), el("span", { textContent: " · " + c.date }), list(c.description)))));
 $("stack").append(...profile.stack.map((g) => el("div", {}, el("h3", { textContent: g.group }),
   el("ul", {}, ...g.items.map((i) => { const li = el("li", { innerHTML: svg(icons[i]) }); li.append(i); return li; })))));
 $("legend").firstElementChild.after(...COLORS.map((c) => { const i = el("i"); i.style.background = c; return i; }));
@@ -59,9 +50,8 @@ const BODIES = [
     body: () => [...competitions].sort((a, b) => when(b) - when(a)).map((c) => entry(c.project, `${c.event} · ${c.place}`, c.date, c.description)) },
   { id: "mars", label: "REPOS", title: "Public Repositories", peek: `${repos.length} public repositories`, at: [601, 236, 60], phone: [268, 346, 40],
     body: () => repos.map((r) => entry(r.name, r.language, monthYear(r.created), null, `https://github.com/${profile.login}/${r.name}`)) },
-  { id: "saturn", label: "ACHIEVEMENTS", title: "Achievements", peek: `${competitions.length} competitions, ${wins} wins, ${podiums} podiums`, at: [798, 152, 57], phone: [112, 458, 35],
-    body: () => [...competitions.map((c) => entry(`${c.rank} · ${c.title}`, "", c.date)),
-      el("p", { className: "tag", textContent: "EARNED ON GITHUB" }), ...achievements.map((a) => entry(a.name, a.tier > 1 ? `Tier ${a.tier}` : "Earned", ""))] },
+  { id: "saturn", label: "ACHIEVEMENTS", title: "Achievements", peek: `${achievements.length} earned on GitHub`, at: [798, 152, 57], phone: [112, 458, 35],
+    body: () => achievements.map((a) => entry(a.name, a.tier > 1 ? `Tier ${a.tier}` : "Earned", "GitHub achievement")) },
   { id: "neptune", label: "TECH STACK", title: "Tech stack", peek: profile.stack.map((g) => g.group).join(", "), at: [996, 230, 58], phone: [280, 488, 37],
     body: () => profile.stack.map((g) => el("div", { className: "entry" }, el("h3", { textContent: g.group }), el("p", { textContent: g.items.join(", ") }))) },
 ];

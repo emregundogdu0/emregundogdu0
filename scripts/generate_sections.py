@@ -4,7 +4,6 @@ import os
 from orbital import ASSETS, GREY, ORANGE, WHITE, Picture, load, measure, n
 
 FRAME = "#a8a8a8"
-BARS = {"1st": 4, "2nd": 3, "3rd": 3, "4th": 2, "Finalist": 1}
 
 
 def wrap(text, size, room, font="mono"):
@@ -18,46 +17,22 @@ def wrap(text, size, room, font="mono"):
     return rows + [row]
 
 
-def competitions(small, items):
+def summary(small, items):
+    """The three big numbers under the link bar."""
     wins = sum(c["rank"] == "1st" for c in items)
     podiums = sum(c["rank"] in ("1st", "2nd", "3rd") for c in items)
-    summary = ((len(items), "Competitions"), (wins, "Wins"), (podiums, "Podiums"))
     width, edge = (400, 8) if small else (1086, 20)
-    strip, row = (58, 25) if small else (87, 36.3)
-    top = strip + (40 if small else 73)
-    p = Picture(width, top + row * len(items) + (12 if small else 18),
-                f"{len(items)} competitions, {wins} wins, {podiums} podiums. " + "; ".join(f"{c['rank']}: {c['title']}" for c in items))
-    # big numbers
+    p = Picture(width, 62 if small else 112, f"{len(items)} competitions, {wins} wins, {podiums} podiums")
     if not small:
         p.line((edge, 13), (width - edge, 13), stroke="#cfcfcf", width=1.2)
-    columns = (edge, 138, 268, width) if small else (edge, 406, 731, width)
-    for i, (value, words) in enumerate(summary):
+    columns = (edge, 138, 268) if small else (edge, 406, 731)
+    for i, (value, words) in enumerate(((len(items), "Competitions"), (wins, "Wins"), (podiums, "Podiums"))):
         x = columns[i] + ((6, 16, 16)[i] if small else (27, 52, 54)[i])
         if i:
             p.line((columns[i], 14 if small else 24), (columns[i], 46 if small else 87), stroke="#cfcfcf", width=1.2)
         end = p.text(x, 40 if small else 79, f"{value:02d}", 30 if small else 66, "sans", ORANGE)
         p.text(end + (6 if small else 24), 38 if small else 62, words, 9.6 if small else 24, "mono", "#ececec")
-    p.heading(strip if small else strip + 13, "Competition results", small)
-    top = top if small else top + 0
-    split = width - edge - (92 if small else 182)
-    for i, item in enumerate(items):
-        y = top + row * i
-        p.rect(edge, y, width - edge * 2, row, "none", FRAME, 1)
-        size = 10.6 if small else 21.5
-        base = y + row / 2 + size * .33
-        room = split - edge - (16 if small else 40)
-        size = min(size, size * room / measure(item["title"], size))
-        p.text(edge + (8 if small else 27), base, item["title"], size, "mono", "#f2f2f2")
-        size = 10.6 if small else 20.5
-        p.text(width - edge - (8 if small else 15), base, item["rank"], size, "monob", WHITE, "end")
-        # rank indicator: four signal bars
-        for b in range(4):
-            w, gap, h = (2.2, 1.5, 9) if small else (4, 3, 17)
-            x = split + (8 if small else 16) + b * (w + gap)
-            tall = h * (.4 + .2 * b)
-            p.rect(x, y + row / 2 + h / 2 - tall, w, tall, ORANGE if b < BARS.get(item["rank"], 1) else "#3c3c3c")
-    p.line((split, top), (split, top + row * len(items)), stroke=FRAME)
-    p.save("competitions", f"results{'-mobile' if small else ''}.svg")
+    p.save("competitions", f"summary{'-mobile' if small else ''}.svg")
 
 
 def stack(small, groups):
@@ -125,7 +100,8 @@ def awards(small, items):
     left = edge + (24 if small else 48)
     title, sub, body = (12, 9.2, 9.2) if small else (20, 15, 15)
     for item in items:
-        rows = wrap(item["description"][0], body, width - edge - left - (8 if small else 20))
+        dent = 9 if small else 17
+        rows = [(k == 0, words) for point in item["description"] for k, words in enumerate(wrap(point, body, width - edge - left - dent - (8 if small else 20)))]
         events = wrap(item["event"], sub, width - edge - left - (8 if small else 130))
         step = body * 1.45
         high = (26 if small else 44) + len(events) * step + len(rows) * step + (17 if small else 15)
@@ -143,8 +119,12 @@ def awards(small, items):
             p.text(left, base + len(events) * step + 1 + len(rows) * step + 2, item["date"], 8.6, "mono", "#8f8f8f")
         else:
             p.text(width - edge - 15, base, item["date"], sub, "mono", GREY, "end")
-        for i, words in enumerate(rows):
-            p.text(left, base + len(events) * step + (1 if small else 5) + i * step, words, body, "mono", "#dedede")
+        for i, (first, words) in enumerate(rows):
+            line = base + len(events) * step + (1 if small else 5) + i * step
+            if first:
+                mark = 2.6 if small else 4.5
+                p.rect(left, line - body * .32 - mark / 2, mark, mark, ORANGE)
+            p.text(left + dent, line, words, body, "mono", "#dedede")
         y += high + (2 if small else 0)
     p.height = y + (10 if small else 18)
     p.save("awards", f"awards{'-mobile' if small else ''}.svg")
@@ -216,7 +196,7 @@ def main():
     profile, items = load("profile.json"), load("competitions.json")["competitions"]
     repos = public_repos(load("github.json"))
     for small in (False, True):
-        competitions(small, items)
+        summary(small, items)
         stack(small, profile["stack"])
         awards(small, items)
         explore(small)
