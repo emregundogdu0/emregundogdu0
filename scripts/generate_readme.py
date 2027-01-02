@@ -39,7 +39,7 @@ def main():
     contests, badges = load("competitions.json")["competitions"], load("achievements.json")["achievements"]
     share = lambda key: f"{int(HERO[key] / 1086 * 10000) / 100}%"
     name = " ".join(profile["name"])
-    sections = {"earth": ("awards", "Honors and awards"), "mars": ("projects", "Projects"), "saturn": ("competition-results", "Competition results"), "neptune": ("tech-stack", "Tech stack")}
+    sections = {"earth": ("awards", "Honors and awards"), "mars": ("repositories", "Public repositories"), "saturn": ("competition-results", "Competition results"), "neptune": ("tech-stack", "Tech stack")}
 
     hero = picture("hero/name", f"{name}, {profile['role']}, {profile['place']}", share("name"))
     # GitHub renames anchors to "user-content-...". Chrome and Safari only jump if the link uses that full name.
@@ -54,8 +54,7 @@ def main():
                                f"\n\n<sub>{escape(c['project'])} · {c['date']}</sub>") for c in contests)
     # two tiles per row, a last single one takes the whole row
     share_of = lambda i, count: "100%" if i == count - 1 and i % 2 == 0 else "50%"
-    items, repos = profile["projects"], public_repos(github)
-    cards = "".join(link(p["url"], picture(f"projects/{p['id']}", f"{p['title']}: {p['text']}", share_of(i, len(items)))) for i, p in enumerate(items))
+    repos = public_repos(github)
     code = "".join(link(f"https://github.com/{profile['login']}/{r['name']}", picture(f"repositories/{r['name']}", r["name"], share_of(i, len(repos)))) for i, r in enumerate(repos))
     honors = "; ".join(f"{c['project']}, {c['event']}, {c['place']}, {c['date']}" for c in contests)
 
@@ -72,8 +71,7 @@ def main():
                                         f"{github['stars']} stars, {github['pull_requests']} public pull requests, {github['streak']} day streak")), "<br>",
             link(f"https://github.com/{profile['login']}?tab=achievements", picture("badges/mission-badges", f"GitHub achievements: {earned}")), "<br>",
             anchor("awards"), picture("awards/awards", f"Honors and awards. {honors}"), "<br>",
-            anchor("projects"), picture("projects/heading", "Projects"), "<br>", cards, "<br>",
-            picture("repositories/heading", "Public repositories"), "<br>", code),
+            anchor("repositories"), picture("repositories/heading", "Public repositories"), "<br>", code),
     ]
     write(os.path.join(ROOT, "README.md"), "\n\n".join(blocks) + "\n")
 

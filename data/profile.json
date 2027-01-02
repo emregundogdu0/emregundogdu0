@@ -11,11 +11,6 @@
     { "id": "huggingface", "label": "Hugging Face", "url": "https://huggingface.co/emregundogdu0" },
     { "id": "email", "label": "Email", "url": "mailto:emre.gundogdu016@gmail.com" }
   ],
-  "projects": [
-    { "id": "ncc-hocam", "title": "NCC Hocam", "text": "Course planning and schedule optimization for university students.", "tags": "AI · WEB", "url": "https://ncchocam.com", "live": true },
-    { "id": "vip-transfer", "title": "VIP Transfer", "text": "Multilingual booking site for chauffeur transfers.", "tags": "WEB · BOOKING", "url": "https://viptransfer.com", "live": true },
-    { "id": "serno", "title": "SERNO Fitness & Pilates", "text": "Full-stack appointment booking and scheduling.", "tags": "FULL STACK", "url": "https://fitserno.com", "live": true }
-  ],
   "stack": [
     { "group": "Programming languages", "items": ["Python", "TypeScript", "JavaScript", "C", "C++", "Java"] },
     { "group": "AI & machine learning", "items": ["PyTorch", "TensorFlow", "OpenCV", "Hugging Face"] },

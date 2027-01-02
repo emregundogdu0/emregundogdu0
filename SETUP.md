@@ -26,12 +26,12 @@ Edit these files, never `README.md` itself (it is written by a script):
 
 | File | Content |
 |---|---|
-| `data/profile.json` | name, role, links, projects, tech stack, address of the interactive version |
+| `data/profile.json` | name, role, links, tech stack, address of the interactive version |
 | `data/competitions.json` | competitions and awards. Wins and podiums are counted from `rank` |
 | `data/achievements.json` | GitHub achievements |
 | `data/github.json` | written by the workflow, do not edit |
 
-- **Public repositories** in the Projects section come from GitHub by themselves, newest first. A repository that becomes private or is deleted disappears with the next update.
+- **Public repositories** come from GitHub by themselves, newest first. A repository that becomes private or is deleted disappears with the next update.
 - **Links for a competition:** add `"links": ["[Code](https://github.com/...)"]` to the entry.
 - **Achievements:** GitHub has no API for them, so the script reads the public achievements page. To keep the list by hand, set `"mode": "manual"`. Tier 1 means no multiplier.
 - **Technology logos:** names in `stack` must exist in `assets/icons.json` (path data from Simple Icons, 24 x 24).
@@ -53,7 +53,7 @@ Fetch new numbers as well: set `GITHUB_TOKEN` in your terminal first, then run `
 | Satellite trail | longer with every day of the current streak |
 | Star field | denser with every star your public repositories receive |
 | Saturn's outer ring | one orange segment per competition |
-| Stations on Mars | one per project with `"live": true` |
+| Stations on Mars | one per public repository, up to eight |
 | Neptune's orange satellites | public repositories created in the last 90 days, up to three |
 | Orange pulse | Mars: public commit in the last 14 days. Neptune: new public repository in the last 30 days |
 | Shadow on Earth | time of day in Cyprus at the last update |

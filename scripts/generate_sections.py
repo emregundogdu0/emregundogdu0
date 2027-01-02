@@ -1,4 +1,4 @@
-"""Draws the panels that come from the files in data/: competitions, tech stack, awards, projects and repositories."""
+"""Draws the panels that come from the files in data/: competitions, tech stack, awards and repositories."""
 import os
 
 from orbital import ASSETS, GREY, ORANGE, WHITE, Picture, load, measure, n
@@ -151,7 +151,7 @@ def awards(small, items):
 
 
 def tile(small, index, count, high):
-    """An empty project tile; two stand side by side, a last single one takes the whole row."""
+    """An empty tile; two stand side by side, a last single one takes the whole row."""
     width, edge, inner = (400, 8, 4) if small else (1086, 20, 7)
     alone = index == count - 1 and index % 2 == 0
     p = Picture(width if alone else width / 2, high, "")
@@ -161,33 +161,12 @@ def tile(small, index, count, high):
     return p, left, right
 
 
-def projects(small, items):
-    tail = "-mobile" if small else ""
-    head = Picture(400 if small else 1086, 42 if small else 68, "Projects")
-    head.heading(4 if small else 7, "Projects", small)
-    head.save("projects", f"heading{tail}.svg")
-    high, pad, gap = (104, 9, 8) if small else (144, 20, 14)
-    for i, item in enumerate(items):
-        p, left, right = tile(small, i, len(items), high)
-        p.title = f"{item['title']}: {item['text']} Open the project."
-        size = 11.8 if small else 21
-        size = min(size, size * (right - left - pad * 2 - (14 if small else 26)) / measure(item["title"], size, "sans"))
-        p.text(left + pad, 21 if small else 36, item["title"], size, "sans")
-        p.arrow(right - (18 if small else 32), 20 if small else 34, 8 if small else 13, ORANGE, 1.3 if small else 2)
-        small_size = 9 if small else 14.5
-        for k, words in enumerate(wrap(item["text"], small_size, right - left - pad * 2)[:4]):
-            p.text(left + pad, (37 if small else 62) + k * small_size * 1.38, words, small_size, "mono", "#d0d0d0")
-        p.text(left + pad, high - gap - (8 if small else 14), item["tags"], 7.8 if small else 12, "mono", ORANGE)
-        p.save("projects", f"{item['id']}{tail}.svg")
-
-
 def repositories(small, repos):
     """One tile per public repository, straight from GitHub."""
     tail = "-mobile" if small else ""
     width, edge = (400, 8) if small else (1086, 20)
-    head = Picture(width, 32 if small else 38, "Public repositories")
-    head.rect(edge, 12 if small else 10, 2 if small else 3, 11 if small else 15, ORANGE)
-    head.text(edge + (8 if small else 12), 21 if small else 22.5, "PUBLIC REPOSITORIES", 9 if small else 13, "mono", GREY)
+    head = Picture(width, 42 if small else 68, "Public repositories")
+    head.heading(4 if small else 7, "Public Repositories", small)
     head.save("repositories", f"heading{tail}.svg")
     high, pad = (54, 9) if small else (88, 20)
     for i, repo in enumerate(repos):
@@ -241,7 +220,6 @@ def main():
         stack(small, profile["stack"])
         awards(small, items)
         explore(small)
-        projects(small, profile["projects"])
         repositories(small, repos)
     clean(repos)
 

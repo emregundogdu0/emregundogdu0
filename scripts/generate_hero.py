@@ -9,6 +9,7 @@ import os
 import random
 from datetime import timedelta
 
+from generate_sections import public_repos
 from orbital import (ASSETS, BLACK, GREY, ORANGE, WHITE, Picture, draw_stars, load, measure, n, parse_time, rotate, scatter)
 
 TILES = ("name", "earth", "mars", "saturn", "neptune")
@@ -18,8 +19,8 @@ WIDE_PLAN = {"id": "", "width": 1086, "height": 385, "edges": (0, 356, 520, 682,
 NARROW_PLAN = {"id": "-mobile", "width": 400, "height": 196, "small": True,
                "edges": tuple(e * 400 / 1086 for e in WIDE_PLAN["edges"]),
                "planets": {"earth": (161.4, 84, 24), "mars": (221.5, 112, 23), "saturn": (294, 84, 21), "neptune": (368, 112, 23.5)}}
-LABELS = {"earth": ("01", "AWARDS"), "mars": ("02", "PROJECTS"), "saturn": ("03", "ACHIEVEMENTS"), "neptune": ("04", "TECH STACK")}
-TITLES = {"earth": "Earth: honors and awards", "mars": "Mars: projects", "saturn": "Saturn: competition results", "neptune": "Neptune: tech stack"}
+LABELS = {"earth": ("01", "AWARDS"), "mars": ("02", "REPOS"), "saturn": ("03", "ACHIEVEMENTS"), "neptune": ("04", "TECH STACK")}
+TITLES = {"earth": "Earth: honors and awards", "mars": "Mars: public repositories", "saturn": "Saturn: competition results", "neptune": "Neptune: tech stack"}
 HALO = {"earth": "#4b93ff", "mars": "#c9602e", "saturn": "#c79a5e", "neptune": "#3f74ff"}
 TRIP = 64  # seconds between two departures of the spacecraft
 
@@ -291,7 +292,7 @@ def main():
     profile, github, competitions = load("profile.json"), load("github.json"), load("competitions.json")["competitions"]
     now = parse_time(github["updated_at"])
     fresh = sum(now - parse_time(r["created"] + "T00:00:00Z") < timedelta(days=90) for r in github["repositories"])
-    counts = {"competitions": len(competitions), "satellites": min(3 + fresh, 6), "stations": min(sum(bool(p.get("live")) for p in profile["projects"]), 8)}
+    counts = {"competitions": len(competitions), "satellites": min(3 + fresh, 6), "stations": min(len(public_repos(github)), 8)}
     active = activity(github, competitions)
     for plan in (WIDE_PLAN, NARROW_PLAN):
         small = plan["small"]

@@ -57,10 +57,8 @@ const repos = github.repositories.filter((r) => r.name !== github.login).sort((a
 const BODIES = [
   { id: "earth", label: "AWARDS", title: "Honors & Awards", peek: `${competitions.length} honors and awards`, at: [438, 156, 63], phone: [92, 306, 42],
     body: () => [...competitions].sort((a, b) => when(b) - when(a)).map((c) => entry(c.project, `${c.event} · ${c.place}`, c.date, c.description)) },
-  { id: "mars", label: "PROJECTS", title: "Projects", peek: `${profile.projects.length} products, ${repos.length} public repositories`, at: [601, 236, 60], phone: [268, 346, 40],
-    body: () => [...profile.projects.map((p) => entry(p.title, p.tags, "", [p.text], p.url)),
-      el("p", { className: "tag", textContent: "PUBLIC REPOSITORIES" }),
-      ...repos.map((r) => entry(r.name, r.language, monthYear(r.created), null, `https://github.com/${profile.login}/${r.name}`))] },
+  { id: "mars", label: "REPOS", title: "Public Repositories", peek: `${repos.length} public repositories`, at: [601, 236, 60], phone: [268, 346, 40],
+    body: () => repos.map((r) => entry(r.name, r.language, monthYear(r.created), null, `https://github.com/${profile.login}/${r.name}`)) },
   { id: "saturn", label: "ACHIEVEMENTS", title: "Achievements", peek: `${competitions.length} competitions, ${wins} wins, ${podiums} podiums`, at: [798, 152, 57], phone: [112, 458, 35],
     body: () => [...competitions.map((c) => entry(`${c.rank} · ${c.title}`, "", c.date)),
       el("p", { className: "tag", textContent: "EARNED ON GITHUB" }), ...achievements.map((a) => entry(a.name, a.tier > 1 ? `Tier ${a.tier}` : "Earned", ""))] },
