@@ -4,6 +4,8 @@
       "rank": "1st",
       "title": "METU KALTEV EdTech Hackathon",
       "project": "LearnQuest AI",
+      "event": "METU KALTEV Educational Technologies Hackathon",
+      "place": "1st Place",
       "date": "Nov 2026",
       "description": [
         "Built an AI teacher that runs fully locally, developed with team mesAI in 24 hours.",
@@ -14,6 +16,8 @@
       "rank": "1st",
       "title": "Future Minds ’25 AI Hackathon",
       "project": "Conversational AI & 2D-to-3D Conversion",
+      "event": "Future Minds ’25 AI Hackathon",
+      "place": "1st Place",
       "date": "Dec 2025",
       "description": [
         "Built an LLM-based conversational AI system and a 2D-to-3D architectural conversion tool."
@@ -23,9 +27,11 @@
       "rank": "3rd",
       "title": "Türk Forum 2026 · TURK-META SENSE",
       "project": "TURK-META SENSE",
+      "event": "Türk Forum 2026",
+      "place": "3rd Place in Engineering",
       "date": "Dec 2026",
       "description": [
-        "Co-developed a smart irrigation system that tracks root-zone soil moisture to help farmers save water. 3rd place in Engineering.",
+        "Co-developed a smart irrigation system that tracks root-zone soil moisture to help farmers save water.",
         "Combined a replaceable sensor tip, an on-device machine learning model and a monitoring dashboard."
       ]
     },
@@ -33,6 +39,8 @@
       "rank": "3rd",
       "title": "METU Game Jam",
       "project": "Unity 3D Game",
+      "event": "METU Game Jam",
+      "place": "3rd Place",
       "date": "Mar 2026",
       "description": [
         "Developed a playable 3D game in 48 hours, contributing game logic, coordination and debugging."
@@ -42,6 +50,8 @@
       "rank": "4th",
       "title": "TEKNOFEST · AI Language Agents",
       "project": "KatılımFinans",
+      "event": "TEKNOFEST AI Language Agents Competition",
+      "place": "4th Place",
       "date": "Sep 2026",
       "description": [
         "Co-developed a multi-agent platform that compares participation bank campaigns, using Turkish LLM RAG pipelines and Qdrant vector search to give answers with citations.",
@@ -52,6 +62,8 @@
       "rank": "4th",
       "title": "Meta × YTU · Founders Create",
       "project": "AWEN",
+      "event": "Founders Create Hackathon (Yıldız Technical University & Meta)",
+      "place": "4th Place",
       "date": "Aug 2026",
       "description": [
         "Contributed AI research and product development to a marketing intelligence platform for brands."
@@ -61,6 +73,8 @@
       "rank": "Finalist",
       "title": "TEKNOFEST · KÖPRÜ",
       "project": "KÖPRÜ",
+      "event": "TEKNOFEST Competition for Combating Addiction",
+      "place": "Finalist",
       "date": "2026",
       "description": [
         "Co-developed a multi-agent follow-up prototype with explainable risk alerts and safety rules.",

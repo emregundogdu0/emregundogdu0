@@ -11,49 +11,10 @@
     { "id": "huggingface", "label": "Hugging Face", "url": "https://huggingface.co/emregundogdu0" },
     { "id": "email", "label": "Email", "url": "mailto:emre.gundogdu016@gmail.com" }
   ],
-  "about": {
-    "summary": "I connect language models to real company data, and build the web and mobile products around them.",
-    "education": [
-      { "title": "Middle East Technical University, NCC", "detail": "B.Eng. in Computer Engineering", "period": "2022 – Present" }
-    ],
-    "experience": [
-      {
-        "title": "Ophelic", "detail": "Co-Founder", "period": "2026 – Present",
-        "points": ["Co-founded a software and AI company incubated at METU KALTEV, the campus technology park.",
-                   "Develop LLM, RAG/CAG, voice assistant and automation systems connected to ERP and enterprise data."]
-      },
-      {
-        "title": "METU NCC", "detail": "IT Leader Assistant", "period": "Sep 2025 – Present",
-        "points": ["Support campus IT operations and diagnose hardware, software and network issues."]
-      },
-      {
-        "title": "NISO", "detail": "AI & Software Development Intern", "period": "Aug – Sep 2026",
-        "points": ["Reduced time-series forecasting error (MSE) by 50%.",
-                   "Built an ERP-integrated RAG/CAG assistant for senior executives."]
-      },
-      {
-        "title": "Microsoft Türkiye", "detail": "AI Intern", "period": "Jun – Sep 2026",
-        "points": ["Completed the AI Innovators Internship Program, with a focus on Natural Language Processing.",
-                   "Developed, with a teammate, a multilingual assistant using RAG, Text-to-SQL, embeddings and OCR on a local LLM."]
-      },
-      {
-        "title": "Circudata", "detail": "AI Developer & Project Manager", "period": "2025 – 2026",
-        "points": ["Designed and deployed LLM and deep learning systems with backend integration.",
-                   "Led technical planning, testing and client delivery."]
-      },
-      {
-        "title": "METU AI Community & GDG", "detail": "Technical Leader & Instructor", "period": "Oct 2025 – Present",
-        "points": ["Teach workshops on machine learning, deep learning and LLM systems."]
-      }
-    ]
-  },
   "projects": [
     { "id": "ncc-hocam", "title": "NCC Hocam", "text": "Course planning and schedule optimization for university students.", "tags": "AI · WEB", "url": "https://ncchocam.com", "live": true },
-    { "id": "rattle-anything", "title": "Rattle Anything", "text": "Turns a Python function into a Rattle port with a checked contract.", "tags": "PYTHON · OPEN SOURCE", "url": "https://github.com/emregundogdu0/Rattle_Anything" },
     { "id": "vip-transfer", "title": "VIP Transfer", "text": "Multilingual booking site for chauffeur transfers.", "tags": "WEB · BOOKING", "url": "https://viptransfer.com", "live": true },
-    { "id": "serno", "title": "SERNO Fitness & Pilates", "text": "Full-stack appointment booking and scheduling.", "tags": "FULL STACK", "url": "https://fitserno.com", "live": true },
-    { "id": "muse", "title": "Muse Lyrics Generator", "text": "LSTM model that writes lyrics in the style of Muse.", "tags": "TENSORFLOW · NLP", "url": "https://github.com/emregundogdu0/MuseLyricsGenerator" },
-    { "id": "yolo", "title": "YOLOv11n Detection", "text": "Custom object detector for four classes.", "tags": "PYTORCH · VISION", "url": "https://github.com/emregundogdu0/ImageProcessingYOLOv11n" }
+    { "id": "serno", "title": "SERNO Fitness & Pilates", "text": "Full-stack appointment booking and scheduling.", "tags": "FULL STACK", "url": "https://fitserno.com", "live": true }
   ],
   "stack": [
     { "group": "Programming languages", "items": ["Python", "TypeScript", "JavaScript", "C", "C++", "Java"] },

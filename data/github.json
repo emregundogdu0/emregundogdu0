@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-02T00:24:39Z",
+  "updated_at": "2027-01-02T00:27:40Z",
   "login": "emregundogdu0",
   "member_since": "2024-03-24",
   "public_repositories": 7,
   "stars": 0,
   "pull_requests": 0,
   "contributions_365": 3450,
-  "active_days": 134,
+  "active_days": 130,
   "streak": 8,
-  "longest_streak": 13,
+  "longest_streak": 8,
   "public_commits": 242,
   "last_commit": {
-    "at": "2027-01-02T00:20:59Z",
+    "at": "2027-01-02T00:24:22Z",
     "repository": "emregundogdu0/emregundogdu0"
   },
   "languages": [
@@ -31,31 +31,38 @@
   "repositories": [
     {
       "name": "TitanicMachineLearning",
-      "created": "2025-07-08"
+      "created": "2025-07-08",
+      "language": "Jupyter Notebook"
     },
     {
       "name": "ImageProcessingYOLOv11n",
-      "created": "2025-07-10"
+      "created": "2025-07-10",
+      "language": "Python"
     },
     {
       "name": "TitanicDeepLearning",
-      "created": "2025-07-14"
+      "created": "2025-07-14",
+      "language": "Jupyter Notebook"
     },
     {
       "name": "Airbnb_Price_Predict_DL",
-      "created": "2025-07-16"
+      "created": "2025-07-16",
+      "language": "Jupyter Notebook"
     },
     {
       "name": "MuseLyricsGenerator",
-      "created": "2025-08-04"
+      "created": "2025-08-04",
+      "language": "Jupyter Notebook"
     },
     {
       "name": "emregundogdu0",
-      "created": "2026-05-14"
+      "created": "2026-05-14",
+      "language": "Python"
     },
     {
       "name": "Rattle_Anything",
-      "created": "2026-12-21"
+      "created": "2026-12-21",
+      "language": "Python"
     }
   ],
   "days": [
@@ -441,11 +448,11 @@
     },
     {
       "date": "2026-04-08",
-      "count": 2
+      "count": 1
     },
     {
       "date": "2026-04-09",
-      "count": 2
+      "count": 3
     },
     {
       "date": "2026-04-10",
@@ -509,11 +516,11 @@
     },
     {
       "date": "2026-04-25",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-04-26",
-      "count": 7
+      "count": 8
     },
     {
       "date": "2026-04-27",
@@ -557,11 +564,11 @@
     },
     {
       "date": "2026-05-07",
-      "count": 7
+      "count": 6
     },
     {
       "date": "2026-05-08",
-      "count": 3
+      "count": 4
     },
     {
       "date": "2026-05-09",
@@ -985,11 +992,11 @@
     },
     {
       "date": "2026-08-22",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-08-23",
-      "count": 3
+      "count": 4
     },
     {
       "date": "2026-08-24",
@@ -1257,11 +1264,11 @@
     },
     {
       "date": "2026-10-29",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-10-30",
-      "count": 10
+      "count": 11
     },
     {
       "date": "2026-10-31",
@@ -1353,11 +1360,11 @@
     },
     {
       "date": "2026-11-22",
-      "count": 1
+      "count": 0
     },
     {
       "date": "2026-11-23",
-      "count": 12
+      "count": 13
     },
     {
       "date": "2026-11-24",

@@ -27,7 +27,7 @@ KNOWN_BADGES = ("Pull Shark", "Quickdraw", "Pair Extraordinaire", "YOLO", "Galax
 QUERY = """query($login:String!){user(login:$login){
   contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}
   repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER){totalCount nodes{
-    name isFork createdAt stargazerCount languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
+    name isFork createdAt stargazerCount primaryLanguage{name} languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}
   %s}}"""
 
 
@@ -134,7 +134,7 @@ def collect(login, token):
         "last_commit": {"at": parse_time(last["commit"]["author"]["date"]).strftime("%Y-%m-%dT%H:%M:%SZ"),
                         "repository": last["repository"]["full_name"]} if last else None,
         "languages": languages(repos),
-        "repositories": [{"name": r["name"], "created": r["createdAt"][:10]} for r in repos if not r["isFork"]],
+        "repositories": [{"name": r["name"], "created": r["createdAt"][:10], "language": (r["primaryLanguage"] or {}).get("name", "")} for r in repos if not r["isFork"]],
         "days": days,
     }
 

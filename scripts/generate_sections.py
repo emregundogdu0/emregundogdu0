@@ -1,5 +1,7 @@
-"""Draws the panels that come from the files in data/: competitions, tech stack, about me and projects."""
-from orbital import GREY, ORANGE, WHITE, Picture, load, measure, n
+"""Draws the panels that come from the files in data/: competitions, tech stack, awards, projects and repositories."""
+import os
+
+from orbital import ASSETS, GREY, ORANGE, WHITE, Picture, load, measure, n
 
 FRAME = "#a8a8a8"
 BARS = {"1st": 4, "2nd": 3, "3rd": 3, "4th": 2, "Finalist": 1}
@@ -105,58 +107,71 @@ def stack(small, groups):
     p.save("stack", f"tech-stack{'-mobile' if small else ''}.svg")
 
 
-def about(small, profile):
-    a = profile["about"]
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def when(item):
+    """Sorts "Nov 2026" and "2026"; a year alone counts as the middle of that year."""
+    *month, year = item["date"].split()
+    return int(year), MONTHS.index(month[0]) + 1 if month else 6.5
+
+
+def awards(small, items):
+    items = sorted(items, key=when, reverse=True)
     width, edge = (400, 8) if small else (1086, 20)
-    p = Picture(width, 10, f"About me. {a['summary']} " + " ".join(f"{e['title']}, {e['detail']}, {e['period']}." for e in a["education"] + a["experience"]))
-    p.heading(4 if small else 7, "About me", small)
-    y = 56 if small else 92
-    size = 11.5 if small else 20
-    for words in wrap(a["summary"], size, width - edge * 2 - (4 if small else 20)):
-        p.text(edge + (2 if small else 7), y, words, size, "mono", "#ececec")
-        y += size * 1.5
-    y += 2 if small else 6
-    row = 37 if small else 44
-    for label, entries in (("EDUCATION", a["education"]), ("EXPERIENCE", a["experience"])):
-        p.rect(edge, y, 2 if small else 3, 11 if small else 15, ORANGE)
-        p.text(edge + (8 if small else 12), y + (9.5 if small else 12.5), label, 9 if small else 13, "mono", GREY)
-        y += 18 if small else 26
-        for e in entries:
-            p.rect(edge, y, width - edge * 2, row, "none", FRAME)
-            now = e["period"].endswith("Present")
-            x = edge + (12 if small else 20)
-            p.add(f'<circle cx="{n(x)}" cy="{n(y + row / 2)}" r="{3 if small else 5}" fill="{ORANGE if now else "none"}" stroke="{ORANGE if now else "#9a9a9a"}" stroke-width="1.5"/>')
-            if small:
-                p.text(x + 12, y + 15.5, e["title"], 11.5, "sans")
-                p.text(x + 12, y + 29, e["detail"], 9.6, "mono", "#c9c9c9")
-                p.text(width - edge - 8, y + 15.5, e["period"], 8.8, "mono", GREY, "end")
-            else:
-                p.text(x + 22, y + 28.5, e["title"], 18, "sans")
-                p.text(edge + 440, y + 28, e["detail"], 15.5, "mono", "#d8d8d8")
-                p.text(width - edge - 15, y + 28, e["period"], 15, "mono", GREY, "end")
-            y += row
-        y += 14 if small else 20
-    p.height = y
-    p.save("about", f"about{'-mobile' if small else ''}.svg")
+    p = Picture(width, 10, "Honors and awards. " + " ".join(f"{i['project']}, {i['event']}, {i['place']}, {i['date']}." for i in items))
+    p.heading(4 if small else 7, "Honors & Awards", small)
+    y = 42 if small else 73
+    left = edge + (24 if small else 48)
+    title, sub, body = (12, 9.2, 9.2) if small else (20, 15, 15)
+    for item in items:
+        rows = wrap(item["description"][0], body, width - edge - left - (8 if small else 20))
+        events = wrap(item["event"], sub, width - edge - left - (8 if small else 130))
+        step = body * 1.45
+        high = (26 if small else 44) + len(events) * step + len(rows) * step + (17 if small else 15)
+        p.rect(edge, y, width - edge * 2, high, "none", FRAME)
+        p.add(f'<circle cx="{n(edge + (12 if small else 24))}" cy="{n(y + (14 if small else 25))}" r="{3.2 if small else 5.5}" fill="{ORANGE if item["rank"] == "1st" else "none"}" stroke="{ORANGE}" stroke-width="1.5"/>')
+        place = measure(item["place"], title * .8, "monob")
+        room = width - edge - left - place - (16 if small else 40)
+        size = min(title, title * room / measure(item["project"], title, "sans"))
+        p.text(left, y + (18 if small else 32), item["project"], size, "sans")
+        p.text(width - edge - (8 if small else 15), y + (18 if small else 32), item["place"], title * .8, "monob", ORANGE, "end")
+        base = y + (32 if small else 56)
+        for i, words in enumerate(events):
+            p.text(left, base + i * step, words, sub, "mono", GREY)
+        if small:
+            p.text(left, base + len(events) * step + 1 + len(rows) * step + 2, item["date"], 8.6, "mono", "#8f8f8f")
+        else:
+            p.text(width - edge - 15, base, item["date"], sub, "mono", GREY, "end")
+        for i, words in enumerate(rows):
+            p.text(left, base + len(events) * step + (1 if small else 5) + i * step, words, body, "mono", "#dedede")
+        y += high + (2 if small else 0)
+    p.height = y + (10 if small else 18)
+    p.save("awards", f"awards{'-mobile' if small else ''}.svg")
+
+
+def tile(small, index, count, high):
+    """An empty project tile; two stand side by side, a last single one takes the whole row."""
+    width, edge, inner = (400, 8, 4) if small else (1086, 20, 7)
+    alone = index == count - 1 and index % 2 == 0
+    p = Picture(width if alone else width / 2, high, "")
+    left = edge if alone or index % 2 == 0 else inner
+    right = p.width - (edge if alone or index % 2 else inner)
+    p.rect(left, 1, right - left, high - (8 if small else 14), "none", FRAME)
+    return p, left, right
 
 
 def projects(small, items):
     tail = "-mobile" if small else ""
-    width, edge = (400, 8) if small else (1086, 20)
-    head = Picture(width, 42 if small else 68, "Projects")
+    head = Picture(400 if small else 1086, 42 if small else 68, "Projects")
     head.heading(4 if small else 7, "Projects", small)
     head.save("projects", f"heading{tail}.svg")
-    half, high = width / 2, 104 if small else 144
+    high, pad, gap = (104, 9, 8) if small else (144, 20, 14)
     for i, item in enumerate(items):
-        p = Picture(half, high, f"{item['title']}: {item['text']} Open the project.")
-        left = edge if i % 2 == 0 else (4 if small else 7)
-        right = half - (4 if small else 7) if i % 2 == 0 else half - edge
-        gap = 8 if small else 14
-        p.rect(left, 1, right - left, high - gap, "none", FRAME)
+        p, left, right = tile(small, i, len(items), high)
+        p.title = f"{item['title']}: {item['text']} Open the project."
         size = 11.8 if small else 21
-        pad = 9 if small else 20
-        room = right - left - pad * 2 - (14 if small else 26)
-        size = min(size, size * room / measure(item["title"], size, "sans"))
+        size = min(size, size * (right - left - pad * 2 - (14 if small else 26)) / measure(item["title"], size, "sans"))
         p.text(left + pad, 21 if small else 36, item["title"], size, "sans")
         p.arrow(right - (18 if small else 32), 20 if small else 34, 8 if small else 13, ORANGE, 1.3 if small else 2)
         small_size = 9 if small else 14.5
@@ -164,6 +179,45 @@ def projects(small, items):
             p.text(left + pad, (37 if small else 62) + k * small_size * 1.38, words, small_size, "mono", "#d0d0d0")
         p.text(left + pad, high - gap - (8 if small else 14), item["tags"], 7.8 if small else 12, "mono", ORANGE)
         p.save("projects", f"{item['id']}{tail}.svg")
+
+
+def repositories(small, repos):
+    """One tile per public repository, straight from GitHub."""
+    tail = "-mobile" if small else ""
+    width, edge = (400, 8) if small else (1086, 20)
+    head = Picture(width, 32 if small else 38, "Public repositories")
+    head.rect(edge, 12 if small else 10, 2 if small else 3, 11 if small else 15, ORANGE)
+    head.text(edge + (8 if small else 12), 21 if small else 22.5, "PUBLIC REPOSITORIES", 9 if small else 13, "mono", GREY)
+    head.save("repositories", f"heading{tail}.svg")
+    high, pad = (54, 9) if small else (88, 20)
+    for i, repo in enumerate(repos):
+        p, left, right = tile(small, i, len(repos), high)
+        p.title = f"{repo['name']} on GitHub"
+        mark = 13 if small else 24
+        x = left + pad + mark + (7 if small else 14)
+        p.icon("GitHub", left + pad, (high - (8 if small else 14)) / 2 - mark / 2, mark)
+        size = 11 if small else 19
+        size = min(size, size * (right - x - (22 if small else 42)) / measure(repo["name"], size, "sans"))
+        p.text(x, 21 if small else 34, repo["name"], size, "sans")
+        year, month, _ = repo["created"].split("-")
+        p.text(x, 36 if small else 57, " · ".join(filter(None, (repo.get("language"), f"{MONTHS[int(month) - 1]} {year}"))), 8.6 if small else 13.5, "mono", GREY)
+        p.arrow(right - (17 if small else 32), 19 if small else 33, 7.5 if small else 12, ORANGE, 1.3 if small else 2)
+        p.save("repositories", f"{repo['name']}{tail}.svg")
+
+
+def public_repos(github, limit=12):
+    """Newest first, without the profile repository itself."""
+    repos = [r for r in github["repositories"] if r["name"] != github["login"]]
+    return sorted(repos, key=lambda r: r["created"], reverse=True)[:limit]
+
+
+def clean(repos):
+    """A repository that is deleted or made private must not leave its picture behind."""
+    folder = os.path.join(ASSETS, "repositories")
+    keep = {f"{name}{tail}.svg" for name in ["heading"] + [r["name"] for r in repos] for tail in ("", "-mobile")}
+    for name in os.listdir(folder):
+        if name.endswith(".svg") and name not in keep:
+            os.remove(os.path.join(folder, name))
 
 
 def explore(small):
@@ -181,12 +235,15 @@ def explore(small):
 
 def main():
     profile, items = load("profile.json"), load("competitions.json")["competitions"]
+    repos = public_repos(load("github.json"))
     for small in (False, True):
         competitions(small, items)
         stack(small, profile["stack"])
-        about(small, profile)
+        awards(small, items)
         explore(small)
         projects(small, profile["projects"])
+        repositories(small, repos)
+    clean(repos)
 
 
 if __name__ == "__main__":

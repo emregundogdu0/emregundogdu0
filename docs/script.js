@@ -50,13 +50,20 @@ const entry = (title, sub, when, points, url) => {
   if (url) { const a = el("a", { href: url }, title + " "); a.append(out()); head.append(a); } else head.textContent = title;
   return el("div", { className: "entry" }, head, el("p", { className: "when", textContent: [sub, when].filter(Boolean).join(" · ") }), ...(points ? [list(points)] : []));
 };
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+const when = (c) => { const [year, month] = c.date.split(" ").reverse(); return year * 12 + (month ? MONTHS.indexOf(month) + 1 : 6.5); };
+const monthYear = (day) => `${MONTHS[day.slice(5, 7) - 1]} ${day.slice(0, 4)}`;
+const repos = github.repositories.filter((r) => r.name !== github.login).sort((a, b) => b.created.localeCompare(a.created)).slice(0, 12);
 const BODIES = [
-  { id: "earth", label: "ABOUT ME", title: "About me", peek: "Education and experience", at: [438, 156, 63], phone: [92, 306, 42],
-    body: () => [el("p", { textContent: profile.about.summary }), ...profile.about.education.concat(profile.about.experience).map((e) => entry(e.title, e.detail, e.period, e.points))] },
-  { id: "mars", label: "PROJECTS", title: "Projects", peek: `${profile.projects.length} selected projects`, at: [601, 236, 60], phone: [268, 346, 40],
-    body: () => profile.projects.map((p) => entry(p.title, p.tags, "", [p.text], p.url)) },
+  { id: "earth", label: "AWARDS", title: "Honors & Awards", peek: `${competitions.length} honors and awards`, at: [438, 156, 63], phone: [92, 306, 42],
+    body: () => [...competitions].sort((a, b) => when(b) - when(a)).map((c) => entry(c.project, `${c.event} · ${c.place}`, c.date, c.description)) },
+  { id: "mars", label: "PROJECTS", title: "Projects", peek: `${profile.projects.length} products, ${repos.length} public repositories`, at: [601, 236, 60], phone: [268, 346, 40],
+    body: () => [...profile.projects.map((p) => entry(p.title, p.tags, "", [p.text], p.url)),
+      el("p", { className: "tag", textContent: "PUBLIC REPOSITORIES" }),
+      ...repos.map((r) => entry(r.name, r.language, monthYear(r.created), null, `https://github.com/${profile.login}/${r.name}`))] },
   { id: "saturn", label: "ACHIEVEMENTS", title: "Achievements", peek: `${competitions.length} competitions, ${wins} wins, ${podiums} podiums`, at: [798, 152, 57], phone: [112, 458, 35],
-    body: () => competitions.map((c) => entry(`${c.rank} · ${c.title}`, c.project, c.date, c.description)) },
+    body: () => [...competitions.map((c) => entry(`${c.rank} · ${c.title}`, "", c.date)),
+      el("p", { className: "tag", textContent: "EARNED ON GITHUB" }), ...achievements.map((a) => entry(a.name, a.tier > 1 ? `Tier ${a.tier}` : "Earned", ""))] },
   { id: "neptune", label: "TECH STACK", title: "Tech stack", peek: profile.stack.map((g) => g.group).join(", "), at: [996, 230, 58], phone: [280, 488, 37],
     body: () => profile.stack.map((g) => el("div", { className: "entry" }, el("h3", { textContent: g.group }), el("p", { textContent: g.items.join(", ") }))) },
 ];

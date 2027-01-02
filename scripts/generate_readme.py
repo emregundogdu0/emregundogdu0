@@ -6,6 +6,7 @@ pictures that belong together stand in one paragraph without spaces between them
 import os
 from html import escape
 
+from generate_sections import public_repos
 from orbital import ROOT, load, write
 
 HERO = {"name": 356, "earth": 164, "mars": 162, "saturn": 232, "neptune": 172}   # shares of 1086
@@ -38,7 +39,7 @@ def main():
     contests, badges = load("competitions.json")["competitions"], load("achievements.json")["achievements"]
     share = lambda key: f"{int(HERO[key] / 1086 * 10000) / 100}%"
     name = " ".join(profile["name"])
-    sections = {"earth": ("about-me", "About me"), "mars": ("projects", "Projects"), "saturn": ("competition-results", "Achievements"), "neptune": ("tech-stack", "Tech stack")}
+    sections = {"earth": ("awards", "Honors and awards"), "mars": ("projects", "Projects"), "saturn": ("competition-results", "Competition results"), "neptune": ("tech-stack", "Tech stack")}
 
     hero = picture("hero/name", f"{name}, {profile['role']}, {profile['place']}", share("name"))
     # GitHub renames anchors to "user-content-...". Chrome and Safari only jump if the link uses that full name.
@@ -51,8 +52,12 @@ def main():
 
     logs = "\n\n".join(details(f"<b>{escape(c['rank'])}</b> · {escape(c['title'])}", c["description"] + c.get("links", []),
                                f"\n\n<sub>{escape(c['project'])} · {c['date']}</sub>") for c in contests)
-    jobs = "\n\n".join(details(f"<b>{escape(e['title'])}</b> · {escape(e['detail'])} · {e['period']}", e["points"]) for e in profile["about"]["experience"])
-    cards = "".join(link(p["url"], picture(f"projects/{p['id']}", f"{p['title']}: {p['text']}", "50%")) for p in profile["projects"])
+    # two tiles per row, a last single one takes the whole row
+    share_of = lambda i, count: "100%" if i == count - 1 and i % 2 == 0 else "50%"
+    items, repos = profile["projects"], public_repos(github)
+    cards = "".join(link(p["url"], picture(f"projects/{p['id']}", f"{p['title']}: {p['text']}", share_of(i, len(items)))) for i, p in enumerate(items))
+    code = "".join(link(f"https://github.com/{profile['login']}/{r['name']}", picture(f"repositories/{r['name']}", r["name"], share_of(i, len(repos)))) for i, r in enumerate(repos))
+    honors = "; ".join(f"{c['project']}, {c['event']}, {c['place']}, {c['date']}" for c in contests)
 
     blocks = [
         "<!-- Written by scripts/generate_readme.py. Edit the files in data/ instead of this page. See SETUP.md. -->",
@@ -66,9 +71,9 @@ def main():
                 "statistics/telemetry", f"{github['public_repositories']} public repositories, {github['contributions_365']:,} contributions in 365 days, "
                                         f"{github['stars']} stars, {github['pull_requests']} public pull requests, {github['streak']} day streak")), "<br>",
             link(f"https://github.com/{profile['login']}?tab=achievements", picture("badges/mission-badges", f"GitHub achievements: {earned}")), "<br>",
-            anchor("about-me"), picture("about/about", "About me. " + profile["about"]["summary"])),
-        f"<details>\n<summary><b>Flight record</b>: open the experience entries</summary>\n<br>\n\n{jobs}\n\n</details>",
-        row(anchor("projects"), picture("projects/heading", "Projects"), "<br>", cards),
+            anchor("awards"), picture("awards/awards", f"Honors and awards. {honors}"), "<br>",
+            anchor("projects"), picture("projects/heading", "Projects"), "<br>", cards, "<br>",
+            picture("repositories/heading", "Public repositories"), "<br>", code),
     ]
     write(os.path.join(ROOT, "README.md"), "\n\n".join(blocks) + "\n")
 
