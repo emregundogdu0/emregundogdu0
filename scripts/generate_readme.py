@@ -41,7 +41,8 @@ def main():
     sections = {"earth": ("about-me", "About me"), "mars": ("projects", "Projects"), "saturn": ("competition-results", "Achievements"), "neptune": ("tech-stack", "Tech stack")}
 
     hero = picture("hero/name", f"{name}, {profile['role']}, {profile['place']}", share("name"))
-    hero += "".join(link(f"#{target}", picture(f"hero/{key}", f"{key.capitalize()}: {text}", share(key))) for key, (target, text) in sections.items())
+    # GitHub renames anchors to "user-content-...". Chrome and Safari only jump if the link uses that full name.
+    hero += "".join(link(f"#user-content-{target}", picture(f"hero/{key}", f"{key.capitalize()}: {text}", share(key))) for key, (target, text) in sections.items())
     nav = "".join(link(l["url"], picture(f"nav/{l['id']}", l["label"], "25%")) for l in profile["links"])
     results = "; ".join(f"{c['rank']}, {c['title']}" for c in contests)
     wins, podiums = sum(c["rank"] == "1st" for c in contests), sum(c["rank"] in ("1st", "2nd", "3rd") for c in contests)

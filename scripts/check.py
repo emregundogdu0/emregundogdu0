@@ -34,7 +34,7 @@ def main():
         if not os.path.exists(os.path.join(ROOT, path)):
             problems.append(f"README: {path} is missing")
     names = set(re.findall(r'<a name="([^"]+)"', readme))
-    problems += [f"README: #{a} leads nowhere" for a in re.findall(r'href="#([^"]+)"', readme) if a not in names]
+    problems += [f"README: #{a} leads nowhere" for a in re.findall(r'href="#(?:user-content-)?([^"]+)"', readme) if a not in names]
     github = load("github.json")
     if sum(d["count"] for d in github["days"]) != github["contributions_365"] or len(github["days"]) != 365:
         problems.append("github.json: days and total do not match")
