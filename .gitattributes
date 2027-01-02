@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.woff2 binary
+*.png binary
+assets/**/*.svg linguist-generated
+docs/data.js linguist-generated

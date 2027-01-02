@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emre Gündoğdu · Orbital</title>
+<meta name="description" content="Emre Gündoğdu, AI & Software Developer. An interactive flight through projects, competitions, tech stack and a year of GitHub contributions.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23fff'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='4' fill='none' stroke='%23ff7900' stroke-width='2.500' transform='rotate(-20 16 16)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to content</a>
+<button id="pause" type="button" aria-pressed="false"><span class="sign" aria-hidden="true"></span><span class="word">Pause</span></button>
+
+<main>
+  <header id="hero" class="hero">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="planets" aria-hidden="true"></canvas>
+    <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="title">
+      <p class="mission"><b></b>ORBITAL<span></span></p>
+      <h1 id="name"></h1>
+      <p id="role" class="role"></p>
+      <p id="place" class="place"></p>
+    </div>
+    <nav id="bodies" aria-label="Sections"></nav>
+    <section id="panel" class="panel" hidden aria-labelledby="panel-title" tabindex="-1">
+      <button id="back" type="button">Back to orbit</button>
+      <p id="panel-tag" class="tag"></p>
+      <h2 id="panel-title"></h2>
+      <div id="panel-body"></div>
+    </section>
+  </header>
+
+  <nav id="links" class="links" aria-label="Contact"></nav>
+  <dl id="summary" class="summary"></dl>
+
+  <section id="results">
+    <h2>Competition results</h2>
+    <div id="results-list" class="rows"></div>
+  </section>
+
+  <section id="tech-stack">
+    <h2>Tech stack</h2>
+    <div id="stack" class="stack"></div>
+  </section>
+
+  <section id="contributions">
+    <div class="split">
+      <h2>Contribution orbit</h2>
+      <p class="legend" id="legend"><span>Less</span><span>More</span></p>
+    </div>
+    <div class="orbit">
+      <canvas id="orbit" tabindex="0" role="img"></canvas>
+      <div id="tip" class="tip" hidden></div>
+    </div>
+    <p class="below"><span><b id="total"></b> contributions in the last 365 days</span><span id="updated"></span></p>
+    <p class="hint" id="hint"></p>
+    <p class="quiet" id="spoken" aria-live="polite"></p>
+  </section>
+
+  <section class="picture"><picture><source media="(max-width: 600px)" srcset="images/telemetry-mobile.svg"><img id="telemetry" src="images/telemetry.svg" alt=""></picture></section>
+  <section class="picture"><a id="badge-link"><picture><source media="(max-width: 600px)" srcset="images/mission-badges-mobile.svg"><img id="badges" src="images/mission-badges.svg" alt=""></picture></a></section>
+</main>
+
+<noscript>This page needs JavaScript. The same information is on the <a href="https://github.com/emregundogdu0">GitHub profile</a>.</noscript>
+<script src="data.js"></script>
+<script src="textures.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "competitions": [
+    {
+      "rank": "1st",
+      "title": "METU KALTEV EdTech Hackathon",
+      "project": "LearnQuest AI",
+      "date": "Nov 2026",
+      "description": [
+        "Built an AI teacher that runs fully locally, developed with team mesAI in 24 hours.",
+        "Combined realistic virtual lab lessons, eye-tracking attention tests and mind maps in one learning platform."
+      ]
+    },
+    {
+      "rank": "1st",
+      "title": "Future Minds ’25 AI Hackathon",
+      "project": "Conversational AI & 2D-to-3D Conversion",
+      "date": "Dec 2025",
+      "description": [
+        "Built an LLM-based conversational AI system and a 2D-to-3D architectural conversion tool."
+      ]
+    },
+    {
+      "rank": "3rd",
+      "title": "Türk Forum 2026 · TURK-META SENSE",
+      "project": "TURK-META SENSE",
+      "date": "Dec 2026",
+      "description": [
+        "Co-developed a smart irrigation system that tracks root-zone soil moisture to help farmers save water. 3rd place in Engineering.",
+        "Combined a replaceable sensor tip, an on-device machine learning model and a monitoring dashboard."
+      ]
+    },
+    {
+      "rank": "3rd",
+      "title": "METU Game Jam",
+      "project": "Unity 3D Game",
+      "date": "Mar 2026",
+      "description": [
+        "Developed a playable 3D game in 48 hours, contributing game logic, coordination and debugging."
+      ]
+    },
+    {
+      "rank": "4th",
+      "title": "TEKNOFEST · AI Language Agents",
+      "project": "KatılımFinans",
+      "date": "Sep 2026",
+      "description": [
+        "Co-developed a multi-agent platform that compares participation bank campaigns, using Turkish LLM RAG pipelines and Qdrant vector search to give answers with citations.",
+        "Built a layered pipeline to collect, clean, standardize and validate bank product, campaign and fee data."
+      ]
+    },
+    {
+      "rank": "4th",
+      "title": "Meta × YTU · Founders Create",
+      "project": "AWEN",
+      "date": "Aug 2026",
+      "description": [
+        "Contributed AI research and product development to a marketing intelligence platform for brands."
+      ]
+    },
+    {
+      "rank": "Finalist",
+      "title": "TEKNOFEST · KÖPRÜ",
+      "project": "KÖPRÜ",
+      "date": "2026",
+      "description": [
+        "Co-developed a multi-agent follow-up prototype with explainable risk alerts and safety rules.",
+        "Prototyped Flutter and Next.js interfaces, FastAPI services and a PostgreSQL database with role-based access."
+      ]
+    }
+  ]
+}

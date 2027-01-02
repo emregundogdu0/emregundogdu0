@@ -1,0 +1,3 @@
+# Only for tools/bake_planets.py. The daily workflow needs nothing but Python.
+numpy>=2.0
+Pillow>=11.0
